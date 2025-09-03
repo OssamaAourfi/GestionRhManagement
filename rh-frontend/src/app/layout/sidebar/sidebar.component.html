@@ -1,0 +1,17 @@
+<mat-nav-list>
+  <a mat-list-item routerLink="/dashboard">🏠 Dashboard</a>
+  <a mat-list-item routerLink="/employes">👤 Employés</a>
+  <a mat-list-item routerLink="/employes/nouveau">➕ Ajouter Employés</a>
+<a
+  mat-list-item
+  routerLink="/conges"
+  *ngIf="role !== 'ROLE_USER'"
+>
+  📋 Valider les congés
+</a>
+
+  <a mat-list-item routerLink="/conges/mes-demandes">📝 Mes demandes</a>
+   <a mat-list-item routerLink="/conges/demande">➕ Demander un congé</a>
+</mat-nav-list>
+
+

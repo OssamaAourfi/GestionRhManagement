@@ -1,0 +1,30 @@
+<form [formGroup]="congeForm" (ngSubmit)="onSubmit()" class="space-y-4">
+
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Date de début</mat-label>
+    <input matInput [matDatepicker]="picker1" formControlName="dateDebut" required>
+    <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+    <mat-datepicker #picker1></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Date de fin</mat-label>
+    <input matInput [matDatepicker]="picker2" formControlName="dateFin" required>
+    <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+    <mat-datepicker #picker2></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Motif</mat-label>
+    <textarea matInput formControlName="motif"></textarea>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="congeForm.invalid">
+    Envoyer la demande
+  </button>
+
+  <div *ngIf="message" class="mt-4 text-green-600">
+    {{ message }}
+  </div>
+</form>
+

@@ -1,0 +1,18 @@
+<h2>Demande de congé</h2>
+<form (ngSubmit)="onSubmit()">
+  <label>Début:</label>
+  <input type="date" [(ngModel)]="startDate" name="startDate" required />
+  <br />
+
+  <label>Fin:</label>
+  <input type="date" [(ngModel)]="endDate" name="endDate" required />
+  <br />
+
+  <label>Motif:</label>
+  <textarea [(ngModel)]="reason" name="reason" required></textarea>
+  <br />
+
+  <button type="submit">Envoyer</button>
+  <p *ngIf="error" style="color:red;">{{ error }}</p>
+</form>
+

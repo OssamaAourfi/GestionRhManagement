@@ -1,0 +1,66 @@
+<h2 class="text-xl font-bold mb-4">Liste des employés</h2>
+
+<mat-form-field class="w-full mb-4" appearance="fill">
+  <mat-label>Rechercher</mat-label>
+  <input matInput (keyup)="applyFilter($event)" placeholder="Nom, prénom, poste..." />
+</mat-form-field>
+
+<table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 w-full">
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+    <td mat-cell *matCellDef="let emp">{{ emp.id }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="nom">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Nom</th>
+    <td mat-cell *matCellDef="let emp">{{ emp.nom }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="prenom">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Prénom</th>
+    <td mat-cell *matCellDef="let emp">{{ emp.prenom }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="poste">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Poste</th>
+    <td mat-cell *matCellDef="let emp">{{ emp.poste }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="email">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+    <td mat-cell *matCellDef="let emp">{{ emp.email }}</td>
+  </ng-container>
+  <ng-container matColumnDef="photo">
+  <th mat-header-cell *matHeaderCellDef>Photo</th>
+  <td mat-cell *matCellDef="let emp">
+    <img *ngIf="emp.photo" [src]="'http://localhost:8000/uploads/photos/' + emp.photo" alt="photo" class="w-12 h-12 rounded-full object-cover" />
+  </td>
+</ng-container>
+
+  <ng-container matColumnDef="actions"  >
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let emp" >
+      <button class="text-blue-500 mr-2" (click)="editEmploye(emp.id)">✏️ Modifier</button>
+      <button class="text-red-500"   (click)="deleteEmploye(emp.id)">🗑️ Supprimer</button>
+       <button class="text-gray-500"   (click)="showEmployeeInfo(emp)">📄 Infos</button>
+      <!-- <button (click)="exportToPDF(emp.id)">📄 Exporter PDF</button> -->
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+<button
+  mat-raised-button
+  color="primary"
+  (click)="exportAllEmployes()"
+
+>
+  📄 Exporter tous les employés en PDF
+</button>
+
+
+
+<p *ngIf="dataSource.data.length === 0" class="text-center text-gray-500 mt-4">Aucun employé trouvé.</p>

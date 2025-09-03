@@ -1,0 +1,50 @@
+<mat-card>
+  <h2 class="text-xl font-bold mb-4">📋 Validation des demandes de congé</h2>
+
+  <table mat-table [dataSource]="conges" class="w-full">
+
+    <!-- User -->
+    <ng-container matColumnDef="user">
+      <th mat-header-cell *matHeaderCellDef>Employé</th>
+      <td mat-cell *matCellDef="let c">{{ c.user.email }}</td>
+    </ng-container>
+
+    <!-- Date début -->
+    <ng-container matColumnDef="startDate">
+      <th mat-header-cell *matHeaderCellDef>Date début</th>
+      <td mat-cell *matCellDef="let c">{{ c.startDate }}</td>
+    </ng-container>
+
+    <!-- Date fin -->
+    <ng-container matColumnDef="endDate">
+      <th mat-header-cell *matHeaderCellDef>Date fin</th>
+      <td mat-cell *matCellDef="let c">{{ c.endDate }}</td>
+    </ng-container>
+
+    <!-- Motif -->
+    <ng-container matColumnDef="reason">
+      <th mat-header-cell *matHeaderCellDef>Motif</th>
+      <td mat-cell *matCellDef="let c">{{ c.reason || '-' }}</td>
+    </ng-container>
+
+    <!-- Statut -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Statut</th>
+      <td mat-cell *matCellDef="let c">{{ c.status }}</td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let c">
+        <button mat-button color="primary" (click)="valider(c.id)" [disabled]="c.status !== 'EN_ATTENTE'">Valider ✅</button>
+        <button mat-button color="warn" (click)="rejeter(c.id)" [disabled]="c.status !== 'EN_ATTENTE'">❌ Rejeter</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+  </table>
+</mat-card>
+

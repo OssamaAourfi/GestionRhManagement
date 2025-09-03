@@ -1,0 +1,15 @@
+<h1 mat-dialog-title>Informations sur l'employé</h1>
+<div mat-dialog-content>
+  <p><strong>Nom:</strong> {{ data.nom }}</p>
+  <p><strong>Prénom:</strong> {{ data.prenom }}</p>
+  <p><strong>Email:</strong> {{ data.email }}</p>
+  <p><strong>Poste:</strong> {{ data.poste }}</p>
+  <p><strong>Salaire:</strong> {{ data.salaire }}</p>
+  <p><strong>Date d'embauche:</strong> {{ data.dateEmbauche }}</p>
+ <p><strong>Photo:</strong>
+    <img *ngIf="data.photo" [src]="data.photo" alt="Photo de l'employé" style="max-width: 200px; max-height: 200px;"/>
+  </p>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onClose()">Fermer</button>
+</div>

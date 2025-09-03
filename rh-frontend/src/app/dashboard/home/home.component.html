@@ -1,0 +1,39 @@
+<h2 style="margin-top: 16px;">Bienvenue dans votre espace RH</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+  <mat-card class="text-center">
+    <h2 class="text-xl font-bold">👥 Employés</h2>
+    <p class="text-2xl">{{ totalEmployes }}</p>
+  </mat-card>
+
+  <mat-card class="text-center">
+    <h2 class="text-xl font-bold">📄 Total Congés</h2>
+    <p class="text-2xl">{{ totalConges }}</p>
+  </mat-card>
+
+  <mat-card class="text-center">
+    <h2 class="text-xl font-bold text-yellow-600">⏳ En attente</h2>
+    <p class="text-2xl">{{ enAttente }}</p>
+  </mat-card>
+
+  <mat-card class="text-center">
+    <h2 class="text-xl font-bold text-green-600">✅ Validées</h2>
+    <p class="text-2xl">{{ validees }}</p>
+  </mat-card>
+
+  <mat-card class="text-center">
+    <h2 class="text-xl font-bold text-red-600">❌ Rejetées</h2>
+    <p class="text-2xl">{{ rejetees }}</p>
+  </mat-card>
+</div>
+<div style="height: 300px;">
+  <canvas baseChart
+          [data]="pieChartData"
+          [labels]="pieChartLabels"
+          [type]="pieChartType"
+          [options]="pieChartOptions">
+  </canvas>
+</div>
+
+
+
